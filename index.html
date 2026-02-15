@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EpicStrat AI | Jira Test Strategy Agent</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>EpicStrat AI</h1>
+            <p>Intelligence-driven test strategy generation from Jira Epics.</p>
+        </header>
+
+        <main class="card">
+            <!-- Phase 1: Fetch Epic -->
+            <div id="step-fetch" class="fade-in">
+                <div class="input-group">
+                    <label class="label">Jira Epic Number</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="epic-id" placeholder="Scrum-123" value="Scrum-">
+                        <button id="btn-fetch" class="btn btn-primary">Fetch Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2: Template Selection -->
+            <div id="step-configure" class="hidden">
+                <div class="status-indicator">
+                    <div class="pulse"></div>
+                    <span id="epic-status">Epic Data Loaded: <span id="loaded-epic-id"></span></span>
+                </div>
+
+                <div class="input-group">
+                    <label class="label">Strategizing Template</label>
+                    <select id="template-select">
+                        <option value="default">Standard Test Strategy (Default)</option>
+                        <option value="agile">Agile/Scrum Specific</option>
+                        <option value="vwo">Comprehensive Test Plan (VWO)</option>
+                        <option value="custom">Upload Custom PDF Template...</option>
+                    </select>
+                </div>
+
+                <div id="custom-upload-group" class="input-group hidden fade-in">
+                    <label class="label">Upload Company PDF Template</label>
+                    <input type="file" id="custom-pdf" accept=".pdf" style="padding: 0.75rem;">
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button id="btn-submit" class="btn btn-primary" style="flex: 2;">Generate Strategy</button>
+                    <button id="btn-back" class="btn btn-secondary" style="flex: 1;">Back</button>
+                </div>
+            </div>
+
+            <!-- Phase 3: Result -->
+            <div id="step-result" class="hidden">
+                <div class="label">Generated Test Strategy</div>
+                <div id="strategy-result" class="result-area markdown-body">
+                    <div class="loading-container">
+                        <div class="spinner"></div>
+                        <p>Strategy is getting generated, please wait...</p>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button id="btn-copy" class="btn btn-secondary">Copy to Clipboard</button>
+                    <button id="btn-restart" class="btn btn-secondary">New Epic</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
